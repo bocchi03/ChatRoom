@@ -9,20 +9,24 @@
 using namespace std;
 #include "Messenge.h"
 
-void prin(char c, int num);
-void show_Menu();
+
+
 
 class charRoom {
 private:
-    vector<string> UserName;
+    string UserName;
+    bool Login;
     vector<Messenge> History;
 
 public:
     charRoom();
-
+    void prin(char c, int num);
+    void show_Menu();
     void Reg_in();
     void SendMess();
     void Look_History();
+    void run();
+    void dispatch();
 };
 
 

@@ -7,10 +7,11 @@
 #include "Messenge.h"
 using namespace std;
 
-charRoom::charRoom() {
+charRoom::charRoom() : Login(0){
+
 }
 
-void prin(char c, int num) {
+void charRoom::prin(char c, int num) {
     for (int i = 0; i < num; i++)
         cout << c;
     cout << endl;
@@ -20,26 +21,24 @@ void charRoom::Reg_in() {
     cout << "请输入用户名:" << endl;
     string user;
     if (cin >> user) {
-        UserName.push_back(user);
+        UserName = user;
+        Login = 1;
         cout << "登录成功" << endl;
-        show_Menu();
     }
-
     return;
 }
 
 void charRoom::SendMess() {
-    if (UserName.empty()) {
+    if (!Login) {
         cout << "请先输入用户名" << endl;
-        show_Menu();
         return;
     }
     string MEssg;
-    cin.ignore(1000, '\n');
+    cin >> ws;
     getline(cin, MEssg);
     cout << "发送成功" << endl;
     Messenge m;
-    m.add_name(UserName[UserName.size() - 1]);
+    m.add_name(UserName);
     m.add_Mess(MEssg);
     History.push_back(m);
 }
@@ -48,14 +47,41 @@ void charRoom::Look_History() {
     for (int i = 0; i < History.size(); i++) {
         History[i].print_all();
     }
-    show_Menu();
 }
 
-void show_Menu() {
+void charRoom::show_Menu() {
     prin('=', 30);
     cout << "1.登录" << endl;
     cout << "2.发送消息" << endl;
     cout << "3.查看聊天记录" << endl;
     cout << "4.退出" << endl;
     prin('=', 30);
+}
+
+void charRoom::run() {    // 每次做完选项后 重新打印菜单
+    while (1) {
+        show_Menu();
+        dispatch();
+    }
+}
+
+
+void charRoom::dispatch() {
+    int t;
+    cin >> t;
+    switch (t) {
+        case 1:
+            Reg_in();
+            break;
+        case 2:
+            SendMess();
+            break;
+        case 3:
+            Look_History();
+            break;
+        case 4:
+            exit(1);
+        default:
+            cout << "输入错误" << endl;
+    }
 }
