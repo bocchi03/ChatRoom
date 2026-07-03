@@ -12,6 +12,12 @@ class Messenge {
 private:
     string use_name;
     string Messg;
+public:
+    Messenge();
+    void add_name(string name);
+    void add_Mess(string Mess);
+    void print_all();
+
 };
 
 

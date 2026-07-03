@@ -9,6 +9,9 @@
 using namespace std;
 #include "Messenge.h"
 
+void prin(char c, int num);
+void show_Menu();
+
 class charRoom {
 private:
     vector<string> UserName;
@@ -17,8 +20,7 @@ private:
 public:
     charRoom();
 
-    void prin(char c, int num);
-    int Reg_in();
+    void Reg_in();
     void SendMess();
     void Look_History();
 };

@@ -9,6 +9,7 @@ int main() {
     SetConsoleCP(65001);
 
     int t;
+    show_Menu();
     charRoom room;
     while (cin >> t) {
         switch (t) {
@@ -24,7 +25,7 @@ int main() {
             case 4:
                 return 0;
             default:
-                cout << "ÊäÈë´íÎó";
+                cout << "ÊäÈë´íÎó" << endl;
         }
     }
     return 0;
